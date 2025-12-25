@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TERMINAL | Hacking Tutorials</title>
+    <style>
+        :root {
+            --matrix-green: #00FF41;
+            --dark-bg: rgba(0, 0, 0, 0.85);
+            --border-glow: 0 0 15px rgba(0, 255, 65, 0.4);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        body {
+            background-color: #000;
+            overflow: hidden;
+            color: var(--matrix-green);
+        }
+
+        /* Background Canvas */
+        #matrix-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            z-index: 1;
+        }
+
+        /* Main Content UI */
+        .content-overlay {
+            position: relative;
+            z-index: 10;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, transparent 20%, rgba(0,0,0,0.4) 100%);
+        }
+
+        .terminal-window {
+            width: 90%;
+            max-width: 800px;
+            background: var(--dark-bg);
+            border: 1px solid var(--matrix-green);
+            box-shadow: var(--border-glow);
+            padding: 2rem;
+            border-radius: 5px;
+            backdrop-filter: blur(5px);
+        }
+
+        .terminal-header {
+            border-bottom: 1px solid var(--matrix-green);
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+            display: flex;
+            justify-content: space-between;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .terminal-header span::after {
+            content: "";
+            display: inline-block;
+            width: 10px;
+            height: 20px;
+            background: var(--matrix-green);
+            margin-left: 5px;
+            animation: blink 1s infinite;
+        }
+
+        .tutorial-list {
+            list-style: none;
+        }
+
+        .tutorial-item {
+            margin-bottom: 1rem;
+            padding: 10px;
+            border: 1px solid transparent;
+            transition: all 0.3s;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+        }
+
+        .tutorial-item:hover {
+            border-color: var(--matrix-green);
+            background: rgba(0, 255, 65, 0.1);
+            transform: translateX(10px);
+        }
+
+        .tutorial-item::before {
+            content: "> ";
+            margin-right: 10px;
+        }
+
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+
+        .scanlines {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%);
+            background-size: 100% 4px;
+            z-index: 20;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="scanlines"></div>
+    <canvas id="matrix-canvas"></canvas>
+
+    <div class="content-overlay">
+        <main class="terminal-window">
+            <div class="terminal-header">
+                <span>SYSTEM_ROOT@TUTORIALS: ~</span>
+                <span>V1.0.4</span>
+            </div>
+            
+            <section class="tutorial-list">
+                <div class="tutorial-item">NET_PENETRATION_TESTING.sh</div>
+                <div class="tutorial-item">SQL_INJECTION_FUNDAMENTALS.py</div>
+                <div class="tutorial-item">LINUX_PRIVILEGE_ESCALATION.txt</div>
+                <div class="tutorial-item">SOCIAL_ENGINEERING_TOOLKIT.exe</div>
+                <div class="tutorial-item">ENCRYPTION_DECRYPTION_101.c</div>
+            </section>
+
+            <div style="margin-top: 2rem; font-size: 0.8rem; opacity: 0.7;">
+                [STATUS: SECURE CONNECTION ESTABLISHED]
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('matrix-canvas');
+        const ctx = canvas.getContext('2d');
+
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        const katakana = "ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ";
+        const latin = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        const nums = "0123456789";
+        const alphabet = katakana + latin + nums;
+
+        const fontSize = 16;
+        const columns = canvas.width / fontSize;
+        const rainDrops = Array.from({ length: columns }).map(() => 1);
+
+        const draw = () => {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = "#0F0";
+            ctx.font = fontSize + "px monospace";
+
+            for (let i = 0; i < rainDrops.length; i++) {
+                const text = alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+                ctx.fillText(text, i * fontSize, rainDrops[i] * fontSize);
+
+                if (rainDrops[i] * fontSize > canvas.height && Math.random() > 0.975) {
+                    rainDrops[i] = 0;
+                }
+                rainDrops[i]++;
+            }
+        };
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
+
+        setInterval(draw, 30);
+    </script>
+</body>
+</html>

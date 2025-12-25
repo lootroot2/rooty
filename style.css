@@ -1,0 +1,93 @@
+:root {
+  /* High-contrast Matrix Colors */
+  --matrix-bright: #00ff41;
+  --matrix-dark: #003b00;
+  --terminal-bg: rgba(0, 0, 0, 0.9);
+  --glow-shadow: 0 0 10px rgba(0, 255, 65, 0.5), 0 0 20px rgba(0, 255, 65, 0.2);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #000;
+  font-family: 'Courier New', Courier, monospace;
+  overflow-x: hidden;
+}
+
+/* 1. The Terminal Container */
+.terminal-window {
+  position: relative;
+  background: var(--terminal-bg);
+  border: 1px solid var(--matrix-bright);
+  box-shadow: var(--glow-shadow);
+  padding: 25px;
+  max-width: 900px;
+  margin: 50px auto;
+  z-index: 100;
+}
+
+/* 2. Pseudo-CRT Scanlines */
+.terminal-window::before {
+  content: " ";
+  display: block;
+  position: absolute;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), 
+              linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  z-index: 2;
+  background-size: 100% 3px, 3px 100%;
+  pointer-events: none;
+}
+
+/* 3. Text Styling */
+h1, h2, p, a {
+  color: var(--matrix-bright);
+  text-shadow: 0 0 5px var(--matrix-bright);
+  letter-spacing: 1px;
+}
+
+/* 4. Interactive List Items */
+.tutorial-item {
+  position: relative;
+  padding: 12px;
+  margin: 10px 0;
+  border-left: 3px solid transparent;
+  background: rgba(0, 255, 65, 0.02);
+  transition: all 0.2s ease-in-out;
+  cursor: pointer;
+}
+
+.tutorial-item:hover {
+  background: rgba(0, 255, 65, 0.1);
+  border-left: 3px solid var(--matrix-bright);
+  transform: scale(1.02);
+  box-shadow: -5px 0 15px rgba(0, 255, 65, 0.3);
+}
+
+/* 5. The Blinking Cursor */
+.cursor {
+  display: inline-block;
+  width: 10px;
+  height: 20px;
+  background: var(--matrix-bright);
+  animation: blink 0.8s infinite;
+  vertical-align: middle;
+  margin-left: 5px;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* 6. Glowing Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #000;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--matrix-bright);
+  box-shadow: 0 0 10px var(--matrix-bright);
+}
